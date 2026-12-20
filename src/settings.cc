@@ -5,8 +5,9 @@
 
 #include "device.h"
 #include "deviceinput.h"
-#include "projecteurconfig.h"
 #include "projecteur_settings_debug.h"
+#include "projecteurconfig.h"
+#include <kconfig_version.h>
 
 #include <algorithm>
 #include <utility>
@@ -266,8 +267,15 @@ void Settings::save()
 // -------------------------------------------------------------------------------------------------
 void Settings::sync()
 {
-  if (!m_config->config()->sync()) {
-    qCWarning(PROJECTEUR_SETTINGS_LOG).noquote() << QStringLiteral("Could not save settings to '%1'.").arg(configFileName());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+  const bool success = m_config->config()->syncNow();
+#else
+  const bool success = m_config->config()->sync();
+#endif
+
+  if (!success) {
+    qCWarning(PROJECTEUR_SETTINGS_LOG).noquote()
+      << QStringLiteral("Could not save settings to '%1'.").arg(configFileName());
   }
 }
 

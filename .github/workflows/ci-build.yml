@@ -51,7 +51,7 @@ jobs:
             moving: true
             package: true
           - id: ubuntu-26.10
-            image: ubuntu:devel
+            image: ubuntu:stonking
             bootstrap: apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git
             moving: true
             package: true
