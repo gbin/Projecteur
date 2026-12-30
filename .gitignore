@@ -3,6 +3,7 @@ CMakeLists.txt.user*
 .idea
 *.code-workspace
 /build-*
+/target/
 /build/*
 /release-assets/
 icons/icon-font/output/
