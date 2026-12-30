@@ -14,6 +14,7 @@
 #include <KConfig>
 #include <KConfigGroup>
 #include <KLocalizedString>
+#include <kconfig_version.h>
 
 #include <QFileInfo>
 #include <QFont>
@@ -266,7 +267,12 @@ void Settings::save()
 // -------------------------------------------------------------------------------------------------
 void Settings::sync()
 {
-  if (!m_config->config()->sync()) {
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+  const bool synced = m_config->config()->syncNow();
+#else
+  const bool synced = m_config->config()->sync();
+#endif
+  if (!synced) {
     qCWarning(PROJECTEUR_SETTINGS_LOG).noquote() << QStringLiteral("Could not save settings to '%1'.").arg(configFileName());
   }
 }
