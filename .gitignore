@@ -2,6 +2,8 @@ CMakeLists.txt.user*
 .vscode
 .idea
 *.code-workspace
-build-*
-build/*
+/build-*
+/target/
+/build/*
+/release-assets/
 icons/icon-font/output/
