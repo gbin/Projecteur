@@ -5,13 +5,12 @@
 
 pkgname=projecteur
 pkgver=0
-pkgrel=1
+pkgrel=2
 pkgdesc='Virtual laser pointer for inertial pointer devices on KDE Plasma Wayland'
 arch=('x86_64')
 url='https://github.com/gbin/Projecteur'
 license=('MIT')
 depends=(
-  'gcc-libs'
   'glibc'
   'kconfig>=6.7'
   'kconfigwidgets>=6.7'
@@ -25,8 +24,10 @@ depends=(
   'kwindowsystem>=6.7'
   'kxmlgui>=6.7'
   'layer-shell-qt>=6.7'
+  'libgcc'
   'libplasma>=6.7'
   'libglvnd'
+  'libstdc++'
   'qt6-base>=6.10'
   'qt6-declarative>=6.10'
   'qt6-wayland>=6.10'
